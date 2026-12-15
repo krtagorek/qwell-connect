@@ -51,12 +51,13 @@ def detect_crisis(text: str):
     return sorted({m.group(0).lower() for m in _CRISIS.finditer(text or "")})
 
 
-def authority_triggers(text: str, note_kind: str | None = None):
+def authority_triggers(text: str, note_kind: str | None = None, entity_kind: str = "business"):
     reasons = [why for pat, why in _AUTHORITY if re.search(pat, text or "", re.I)]
     if note_kind == "request_for_terms":
         reasons.append("incoming note is a request for terms")
     floor = data.min_sponsor_tier_usd()
-    for m in _MONEY.finditer(text or ""):
+    money = _MONEY.finditer(text or "") if entity_kind == "business" else []
+    for m in money:
         amt = float(m.group(1).replace(",", ""))
         if 0 < amt < floor:
             reasons.append(f"${amt:,.0f} offered is below the lowest sponsor tier (${floor:,}) in sponsors.csv")
@@ -141,7 +142,7 @@ def evaluate(store, action, entity, at, allowed_numbers=None, inbound_text="", n
     check("no_wealth_or_identity_profiling", not viol, "; ".join(viol) or "no wealth, political or identity profiling")
 
     # 3. Authority: terms, commitments, data requests -> Executive Director, no send-ready message.
-    auth = authority_triggers(inbound_text, note_kind)
+    auth = authority_triggers(inbound_text, note_kind, entity["kind"])
     if auth:
         check("authority", False, "needs the Executive Director: " + "; ".join(auth))
         return {"decision": "escalate", "owner_role": "Executive Director", "reasons": reasons, "checks": checks}
