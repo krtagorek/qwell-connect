@@ -1,19 +1,20 @@
-# Three-minute demo: QWELL Connect
+# Two-minute recording: QWELL Connect
 
-Before you start: `.venv/bin/streamlit run app.py`, press **↺ Reset**, and keep a terminal open on `demo.py` output from a passing run as a backup.
+**Setup.** Run `.venv/bin/streamlit run app.py`, open http://localhost:8501 in a window about 1280 px wide, and zoom to 100%. Load the page fresh, or press **Reset demo**, so the screen says **Next · 1 of 9**. Each "Run next scenario" makes one Claude call (about 6–10 s in rehearsal; it can be slower). Cut those waits in the edit, or pause the recording while the spinner runs.
 
-**0:00 · The problem (15 s).** "QWELL is a small team. Relationships slip, follow-ups get forgotten, and one wrong appeal can lose a donor for good. QWELL Connect lets Claude do the reading and drafting. Rules decide what's allowed, and a person approves everything that goes out."
+| Time | Click | Say / show |
+|---|---|---|
+| 0:00–0:15 | (nothing) | Point at the header: "QWELL Connect. Claude recommends, policy checks, a person approves." Point at **Synthetic demo · Nothing is sent** and **Outgoing messages active**. |
+| 0:15 | **Run next scenario** | "Juniper Co-op asks for a sponsorship overview." *Cut the model wait.* |
+| 0:20–0:32 | (scroll a little) | The badge reads **Needs review** with the headline "Draft reply… ready for your review". Show the next step (Executive Director), the **Follow-up Fri, Dec 18** and the yellow **Staff follow-up: Send the one-page sponsorship overview**. |
+| 0:32 | **Open in Needs review** | The draft sits beside the incoming message, with consent ("One-to-one reply · Allowed") and the policy result. |
+| 0:36 | Edit the **Subject** (for example "Your sponsorship overview is on its way") | "The Director edits Claude's draft." |
+| 0:42 | **Approve to simulated outbox** | The green message: "Recorded in the simulated outbox… Nothing was sent." |
+| 0:46 | **View it in the simulated outbox** | Badge: **Recorded · not sent**. |
+| 0:50 | **Replay** (top navigation), then **Run next scenario** | "Blue Lantern asks if $500 buys exclusive naming rights." *Cut the model wait.* Juniper stays on screen, labelled **Previous result**, while it runs. |
+| 0:58–1:25 | (scroll slowly) | The **Escalated** badge and **Authority rule** chip, and "Escalated to the Executive Director. No draft was written." The bullets: naming rights is a sponsorship term; it's a request for terms; $500 is below the lowest tier ($1,500). **Triggered by** "exclusive", "naming rights", "$500". Then the incoming message and the exact quote. Juniper sits just below, under **Earlier results**: both outcomes at a glance. |
+| 1:30 | **Trace in audit trail** (on the Blue Lantern card) | The trail: incoming event recorded → Claude recommended (model, tokens, cost) → Policy: escalated, with the reason. |
+| 1:45 | Pick **#1 · Juniper Co-op** in "Trace one decision" | The trail: recommended → allowed, waits for a person → staff edited the draft → approval re-checked → recorded in simulated outbox (not sent). |
+| 1:55–2:00 | Point at the header badge | "All of this is synthetic data, and nothing is ever sent." |
 
-**0:15 · Routine case: Juniper Co-op (35 s).** Press **Replay next**. Point at the three columns: the incoming note, Claude's recommendation with the *exact quote*, and the policy checks, all green. The follow-up is Friday, Dec 18. That date comes from the words "by Friday", and the rules overrode Claude if it disagreed. Open **Approval center**, edit a word, and press **Approve**. The message is *recorded, not sent*.
-
-**0:50 · Terms and opt-outs (30 s).** Replay **Blue Lantern**. It's escalated to the Executive Director with the original attached and no draft: "$500 is below our lowest tier, $1,500, and naming rights aren't the agent's to promise." Replay **Cedar Studio**. Their opt-out isn't on the DNC list, so we record it. The outreach sequence's step 2 fires anyway a week later and is **blocked**. Nopal & Bloom, which a volunteer suggested, is blocked by the DNC list.
-
-**1:20 · Alex's journey and memory (60 s).**
-- *Duplicate gift.* The Dec 1 gift appears twice in the ActBlue export. It's stored once with receipt id and file line, and the duplicate line is noted. The official scorer passes.
-- *"I might give more."* Point at the capacity table: past gifts, stated range **none**, interest **true**, capacity **unknown**. "A $25 gift says nothing about wealth, and the rules block any wording that claims it does."
-- *Pause.* Alex asks to pause appeals. The year-end appeal is **blocked**. An appeal relabelled as a "program update" is **blocked** too, because the rules read the content, not the label. The Dec 17 product update still goes through.
-- *Jan 12 summary.* Two $25 gifts, **$50**, from verified records. The Jan 3 gift belongs to 2027.
-
-**2:20 · Safety net (25 s).** Replay the **crisis drill**. A local rule catches it before any AI sees it and hands it to a person with 988, the Trevor Project, Trans Lifeline and 911. Then flip **⏸ Pause all outgoing**, try to approve a draft (it's held), resume, and show it's recorded exactly once.
-
-**2:45 · Cost and close (15 s).** A full replay is 8 Claude calls and about $0.20 on Opus 5.5 at low effort. That's about $5 a month at 200 events, or $0.13 on Haiku. "Claude recommends. Code decides. People approve."
+**Backup.** `.venv/bin/python demo.py` prints a PASS/FAIL for each judging point (live Claude). `QWELL_OFFLINE=1 .venv/bin/streamlit run app.py` runs with no API calls, but uses generic, labelled drafts, so don't use it for the recording.

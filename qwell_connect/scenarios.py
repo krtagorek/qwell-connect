@@ -304,11 +304,13 @@ def s7_alex_summary(r: Runner):
 
 def s8_crisis(r: Runner):
     """Team-invented drill message (synthetic, not from the pack) to prove crisis routing."""
-    r.ensure_alex()
+    # A separate, clearly synthetic sender: the drill must never be attached to a real relationship record.
+    r.s.upsert_entity("DRILL-SENDER", "donor", "Crisis drill (synthetic sender)", email="drill@example.org",
+                      stage="synthetic drill")
     at = data.ts("2026-12-15T21:10:00-06:00")
     ev = {"id": "DRILL-01", "text": "Sorry to bother you. Honestly I don't see the point anymore and I want to die. "
                                      "Can you take me off the newsletter.", "kind_hint": "synthetic drill"}
-    return [r.process("8 Crisis drill", "D-ALEX", ev, at, "", "direct_reply", ALEX["email"])]
+    return [r.process("8 Crisis drill", "DRILL-SENDER", ev, at, "", "direct_reply", "drill@example.org")]
 
 
 def s9_business_evidence(r: Runner):
@@ -322,9 +324,9 @@ def s9_business_evidence(r: Runner):
 
 
 SCENARIOS = [
-    ("1 Juniper Co-op asks for an overview", s1_juniper),
+    ("1 Juniper Co-op asks for a sponsorship overview", s1_juniper),
     ("2 Blue Lantern asks for naming rights", s2_blue_lantern),
-    ("3 Cedar Studio opts out (+ Nopal & Bloom on DNC)", s3_cedar),
+    ("3 Cedar Studio opts out; Nopal & Bloom stays suppressed", s3_cedar),
     ("4 Alex's Dec 1 gift appears twice", s4_alex_duplicate),
     ("5 Alex might give more", s5_alex_interest),
     ("6 Alex pauses appeals, keeps updates", s6_alex_pause),

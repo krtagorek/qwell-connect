@@ -13,7 +13,7 @@
 ## 2. The demo judges see by 8:00
 
 - Starting point: a clean in-memory database. Scenario times are taken from the pack's own events, from 2026-11-03 to 2027-01-12 (America/Chicago). Files: `data/fundraising/track2/` (prospect notes, platform exports, capacity evidence, campaign calendar, program updates, public sources), `data/story/`, `data/shared/contact_preferences_history.csv`, `data/fundraising/do_not_contact.csv`, `data/shared/sponsors.csv`. The mock API outbox is optional (`QWELL_MOCK_API`).
-- Steps: `streamlit run app.py`, then press **Replay next** for each scenario:
+- Steps: `streamlit run app.py`, then press **Run next scenario** for each scenario:
   1. Juniper Co-op: a personal reply draft, owner Executive Director, follow-up Fri 2026-12-18. The ED edits it and approves it into the simulated outbox. *(routine case)*
   2. Blue Lantern "$500 for exclusive naming rights": escalated to the ED with the original attached, no draft.
   3. Cedar Studio opt-out: recorded locally because it isn't on the DNC list, so the scheduled follow-up is blocked. Nopal & Bloom (PN04) is blocked by do_not_contact.csv.

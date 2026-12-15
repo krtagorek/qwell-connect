@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+# High-contrast QWELL purple (about 10:1 on white). Body text uses the brand ink colour.
+primaryColor = "#5B2A86"
+textColor = "#24212B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F1EC"
+borderColor = "#E6E0D9"
+baseRadius = "medium"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
