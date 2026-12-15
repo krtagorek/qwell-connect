@@ -105,8 +105,14 @@ class Runner:
             meta["follow_up_override"] = f"Claude said {follow_up}; the text's deadline is {deadline}"
             follow_up = deadline
 
+        action_type = rec.action_type
+        if (action_type == "escalate" and rec.draft_body
+                and not policy.authority_triggers(text, note_kind, entity["kind"])):
+            # Claude was cautious but no hard rule applies: keep the draft for the ED, flagged.
+            meta["claude_flagged_for_review"] = rec.rationale
+            action_type = "send_reply" if purpose == "direct_reply" else "follow_up"
         body = policy.ensure_footer(rec.draft_body) if rec.draft_body else None
-        act = {"action_type": rec.action_type, "purpose": purpose if rec.purpose == "none" else rec.purpose,
+        act = {"action_type": action_type, "purpose": purpose if rec.purpose == "none" else rec.purpose,
                "subject": rec.draft_subject, "body": body, "rationale": rec.rationale,
                "memory_updates": [m.model_dump() for m in rec.memory_updates], "owner_role": rec.owner_role}
         pol = policy.evaluate(self.s, act, entity, at, allowed_numbers=set(meta["allowed_numbers"]),
@@ -115,7 +121,7 @@ class Runner:
                   "hold": "hold", "no_action": "no_action"}[pol["decision"]]
         if status in ("escalated", "no_action"):
             body = None  # never a send-ready message for escalations or suppressions
-        aid = self.s.add_action(scenario=scenario, entity_id=entity_id, at=at.isoformat(), action_type=rec.action_type,
+        aid = self.s.add_action(scenario=scenario, entity_id=entity_id, at=at.isoformat(), action_type=action_type,
                                 purpose=pol.get("purpose", act["purpose"]), channel=channel, to_addr=to_addr,
                                 related_id=related_id or event["id"], subject=rec.draft_subject if body else None,
                                 body=body, rationale=rec.rationale,

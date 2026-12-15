@@ -138,6 +138,8 @@ with tab_queue:
             st.markdown(f"**{ent['name']}** · {a['action_type']} · `{a['purpose']}` · to `{a['to_addr']}` · "
                         f"owner *{a['owner_role']}* · follow up **{a['follow_up'] or '—'}**")
             st.caption("Why: " + (a["rationale"] or ""))
+            if (a.get("ai") or {}).get("claude_flagged_for_review"):
+                st.warning("Claude flagged this for a closer look: " + a["ai"]["claude_flagged_for_review"])
             subj = st.text_input("Subject", a["subject"] or "", key=f"s{a['id']}")
             body = st.text_area("Message (edit before approving)", a["body"] or "", height=220, key=f"b{a['id']}")
             at = data.ts(a["at"])
