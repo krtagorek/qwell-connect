@@ -51,7 +51,7 @@ class Recommendation(BaseModel):
 
 def _client():
     import anthropic
-    return anthropic.Anthropic()
+    return anthropic.Anthropic(timeout=90.0, max_retries=2)
 
 
 def recommend(task: str, context: dict) -> tuple[Recommendation, dict]:
