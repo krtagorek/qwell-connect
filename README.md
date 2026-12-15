@@ -55,6 +55,11 @@ QWELL_OFFLINE=1 .venv/bin/python demo.py
 
 The demo prints a pass/fail summary and runs the Track 2 gift deduplication scorer.
 
+## What I’d improve next
+
+- Walk through the approval queue with QWELL’s Executive Director and a volunteer using synthetic cases. Check whether each item makes the next action, owner, and due date clear.
+- Rehearse a week of follow-ups and measure staff time per review, missed due dates, and whether opt-outs consistently stop outreach. Use the results to decide whether to pilot with real records after an access and privacy review.
+
 ## Event materials
 
 [Original event and starter-pack README](https://github.com/krtagorek/qwell-connect/blob/2dc050bc4a561bee4b1636f8b8f0c951acf0e6a5/README.md) · [Judging criteria](JUDGING.md) · [QWELL guardrails](GUARDRAILS.md) · [MIT License](LICENSE)
