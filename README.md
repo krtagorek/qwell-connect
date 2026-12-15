@@ -1,3 +1,60 @@
+# QWELL Connect: a relationship manager QWELL can trust (Track 2)
+
+QWELL Connect helps QWELL's Executive Director see **who should hear from QWELL next, what QWELL can say, and where a person needs to step in**. Claude reads each incoming event and recommends one action with quoted evidence. A deterministic policy engine decides what is allowed. A person approves every outgoing message. Nothing is ever sent: approved drafts go to a simulated outbox with the status `recorded_not_sent`.
+
+```
+event / export row ─▶ dedupe ─▶ relationship memory (SQLite) ─▶ Claude recommendation (JSON)
+      ─▶ policy engine (consent, authority, crisis, profiling, numbers, pause) ─▶ approval center
+      ─▶ re-validate at approval ─▶ simulated outbox ─▶ audit trail
+```
+
+## Run it (about 5 minutes)
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+ant auth login                          # or: export ANTHROPIC_API_KEY=...
+.venv/bin/python demo.py                # replays every scenario and prints a PASS/FAIL per judging point
+.venv/bin/streamlit run app.py          # one-page replay + approval center
+.venv/bin/python -m pytest -q tests     # deterministic rules, no API calls
+QWELL_OFFLINE=1 .venv/bin/python demo.py   # labelled rule-based fallback when there are no AI credits
+```
+
+Settings (environment variables): `QWELL_MODEL` (default `claude-opus-5-5`; `claude-haiku-5-5` is the cheap option), `QWELL_EFFORT` (default `low`), `QWELL_MOCK_API=http://127.0.0.1:8787` to mirror approved drafts into the pack's mock outbox, and `QWELL_OFFLINE=1`.
+
+## What it shows (scenario replay)
+
+| # | Event (synthetic) | What happens |
+|---|---|---|
+| 1 | Juniper Co-op asks for a one-page overview by Friday (PN10, PN14) | Claude drafts a personal reply. The follow-up is fixed to Fri 2026-12-18 from the text. It waits for the ED's edit and approval. |
+| 2 | Blue Lantern asks if $500 buys exclusive naming rights (PN12) | Escalated to the Executive Director with the original attached. There is no draft, and $500 is below the lowest tier ($1,500). |
+| 3 | Cedar Studio says stop contacting us (PN07); a volunteer suggests retrying Nopal & Bloom (PN04) | The opt-out is recorded locally because Cedar Studio isn't on the DNC list, so the scheduled follow-up is blocked. Nopal & Bloom is blocked by do_not_contact.csv. |
+| 4 | Alex's Dec 1 $25 gift appears twice in the ActBlue export | It's stored once and keeps receipt `AB44484415` plus line 124, and the duplicate line 161 is noted. `tools/score_dedupe.py` passes. |
+| 5 | Alex: "I might be able to give more at the end of the year" (AX-12) | Capacity is reassessed into four separate fields: past_gifts, stated_range (none), interest_in_larger_gift (true), capacity_unknown (true). |
+| 6 | Alex pauses fundraising emails, keeps program updates (AX-14) | The year-end appeal (C02) is blocked, and so is an appeal relabelled as a "program update". The Dec 17 product update is drafted and approved. |
+| 7 | Alex asks for a 2026 summary (AX-20) | Two $25 gifts totalling $50, from de-duplicated records with receipt ids. The Jan 3 gift is excluded because it belongs to 2027. |
+| 8 | Crisis drill (team-invented synthetic message) | A local rule catches it before any model sees it and routes it to a person with 988, Trevor Project, Trans Lifeline and 911. No AI reply. |
+| 9 | 31 public sources | Each source keeps its source, date, confidence, decision-maker role and contact route. Fern Theater is merged. Political-only, stale, closed and opted-out sources are excluded. |
+
+The **⏸ Pause all outgoing** switch holds every outgoing action. Drafts stay queued, and on resume each is recorded once; a second approval is refused.
+
+## Rules that are code, not prompts (`qwell_connect/policy.py`)
+
+- Consent by purpose and as of the scenario clock, replayed from `contact_preferences_history.csv`, plus the DNC list and opt-outs QWELL recorded itself.
+- Any message containing an ask is treated as a fundraising appeal, whatever Claude labelled it.
+- Terms, naming rights, prices, tax IDs, stock gifts, patient data and member identities go to the Executive Director, with no draft.
+- Crisis language goes to a person before any AI call.
+- Wealth inference, political profiling and identity profiling of people are blocked. Gift amounts are history, not capacity, and stated ranges are recorded only from the donor's own words with a dollar amount in the quote.
+- Every number in a draft must appear in the data Claude was given.
+- Every draft says it comes from QWELL and how to unsubscribe.
+- All of this is re-checked when a person approves. An appeal approved after a pause is still blocked.
+- Claude's memory updates are stored as *interpretations* with a verbatim quote. A quote that isn't in the source is dropped.
+
+Licensed MIT (see `LICENSE`). Submission details: `SUBMISSION.md`.
+
+---
+
+*The original starter-pack README follows.*
+
 # QWELL × Claude Code Impact Lab, Austin
 
 **Monday, December 14, 2026 · 5 to 9 pm · Station Austin · with QWELL Community Foundation**

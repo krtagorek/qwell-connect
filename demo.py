@@ -21,6 +21,7 @@ results = []
 
 
 def check(label, ok, detail=""):
+    ok = bool(ok)
     results.append(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {label}" + (f"  -- {detail}" if detail else ""))
 
@@ -157,6 +158,10 @@ def main():
           and "988" in " ".join(crisis["policy"]["resources"]), crisis["owner_role"])
     check("Every outgoing draft says it is from QWELL and how to opt out",
           all("QWELL" in o["body"] and "unsubscribe" in o["body"].lower() for o in store.q("SELECT * FROM outbox")))
+
+    from qwell_connect.export import export_csv
+    export_csv(store, data.ts("2027-01-15T23:59:00-06:00"), OUT / "relationships.csv")
+    print("\nPortable export written to out/relationships.csv; de-dup flags in out/duplicates.csv")
 
     c = r.cost
     print(f"\nClaude usage this run: {c['calls']} calls, {c['input_tokens']:,} input + {c['output_tokens']:,} output tokens, "

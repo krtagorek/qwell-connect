@@ -190,6 +190,10 @@ with tab_people:
                        "owner": a["owner_role"], "follow_up": a["follow_up"]} for a in acts if a["entity_id"] == eid],
                      hide_index=True)
 
+    from qwell_connect.export import export_csv
+    st.download_button("⬇ Export relationships (CSV)", export_csv(store, data.ts("2027-01-15T23:59:00-06:00")),
+                       file_name="qwell_relationships.csv", mime="text/csv")
+
 with tab_evidence:
     st.dataframe(store.q("SELECT source_id, business_id, canonical_id, source_type, published, decision_maker_role, "
                          "contact_route, signal, confidence, use, reason FROM evidence ORDER BY use, source_id"),

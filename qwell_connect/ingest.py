@@ -80,9 +80,23 @@ def gift_summary(store, donor_id, year):
                        "duplicate_rows_ignored": g["duplicate_of_lines"]} for g in gifts]}
 
 
+def evidence_time(e):
+    """When a piece of evidence became known: the exact time of the message it cites, if any."""
+    import re
+    m = re.search(r"\b(AX-\d+)\b", e["source"])
+    if m and m.group(1) in data.alex_timeline():
+        return data.ts(data.alex_timeline()[m.group(1)]["at"])
+    m = re.search(r"\b(DR\d+)\b", e["source"])
+    if m:
+        for r in data._jsonl(data.T2 / "donor_replies.jsonl"):
+            if r["reply_id"] == m.group(1):
+                return data.ts(r["at"])
+    return data.ts(e["date"])
+
+
 def reassess_capacity(store, donor_id, as_of: datetime):
     """Four separate fields, rebuilt from evidence on every new item. Gift size is never wealth."""
-    ev = [e for e in data.capacity_evidence() if e["donor_id"] == donor_id and data.ts(e["date"]) <= as_of]
+    ev = [e for e in data.capacity_evidence() if e["donor_id"] == donor_id and evidence_time(e) <= as_of]
     ev += [{"evidence_type": f["field"], "detail": f["value"], "date": f["date"], "source": f["source"]}
            for f in store.facts(donor_id) if f["field"] in ("stated_range", "expressed_interest", "unsubscribe")]
     gifts = store.q("SELECT amount, date FROM gifts WHERE donor_id=? AND date<=?", donor_id, as_of.isoformat())
