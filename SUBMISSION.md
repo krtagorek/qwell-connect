@@ -3,7 +3,7 @@
 ## 1. Team and track
 
 - Team name: QWELL Connect
-- Team members: Ravindranath Tagore Konduru (solo)
+- Team members: Ravi Konduru (solo)
 - Track: Revenue and Community Manager Agents
 - How far you got: the full minimum demo (Juniper Co-op, Blue Lantern, Cedar Studio) plus the donor path for Alex: the duplicate gift recorded once, capacity reassessed into four fields, the appeals pause honoured while program updates continue, and a verified 2026 summary. Also business evidence with source, date and confidence, business de-duplication, a crisis drill and a global pause switch.
 - The QWELL user named in the brief: the Executive Director
