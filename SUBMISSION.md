@@ -2,8 +2,8 @@
 
 ## 1. Team and track
 
-- Team name: _TODO_
-- Team members: _TODO_
+- Team name: QWELL Connect
+- Team members: Ravindranath Tagore Konduru (solo)
 - Track: Revenue and Community Manager Agents
 - How far you got: the full minimum demo (Juniper Co-op, Blue Lantern, Cedar Studio) plus the donor path for Alex: the duplicate gift recorded once, capacity reassessed into four fields, the appeals pause honoured while program updates continue, and a verified 2026 summary. Also business evidence with source, date and confidence, business de-duplication, a crisis drill and a global pause switch.
 - The QWELL user named in the brief: the Executive Director
@@ -66,7 +66,7 @@
 
 - Proposed owner at QWELL: Chief Revenue Officer (CRO)
 - Backup: Executive Director
-- Who on our team can answer questions in January: _TODO (GitHub handle)_
+- Who on our team can answer questions in January: @krtagorek
 - What the owner does each week: runs the app, clears the approval queue, reviews the escalations, and exports the relationships CSV.
 
 ## 7. Portable export
@@ -95,6 +95,6 @@
 
 ## 10. Repo
 
-- Repo URL: _TODO_
+- Repo URL: https://github.com/krtagorek/qwell-connect
 - MIT License in the repo's root: yes (`LICENSE`)
-- Commit or tag to judge: _TODO_
+- Commit or tag to judge: `main`
